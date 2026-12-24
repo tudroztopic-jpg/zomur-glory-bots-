@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10051c">
+<meta name="description" content="ZOMUR GLORY BOTS — Free Fire guild glory manager and team simulator.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ZOMUR GLORY BOTS</title>
+<style>
+:root{--bg:#08050d;--panel:#160d20;--panel2:#21112f;--purple:#b72cff;--violet:#7626d9;--pink:#f05cff;--text:#f7efff;--muted:#b9a9c7;--line:#39234b;--green:#70f0b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#43105f 0,#160a20 35%,var(--bg) 72%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:18px 16px 10px;text-align:center}header img{width:100%;max-width:340px;max-height:245px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 8px 24px #8e1bdb55)}
+header .sub{font-size:11px;letter-spacing:3px;color:#d9b6ff;margin-top:8px}
+main{max-width:760px;margin:auto;padding:8px 14px 36px}.status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 16px;color:var(--muted);font-size:12px}.pill{border:1px solid #62318a;background:#28113b;color:#e7c9ff;border-radius:99px;padding:6px 10px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}nav button{background:#160d20;color:#cdbbdc;border:1px solid var(--line);border-radius:12px;padding:11px 4px;font-weight:700;font-size:12px}nav button.active{background:linear-gradient(135deg,#8c20ce,#4e168c);border-color:#d77cff;color:white;box-shadow:0 0 18px #a52cff44}
+.panel{background:linear-gradient(145deg,#1b1025,#100b17);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 12px 35px #0005}.panel h2{font-size:17px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+label{display:block;font-size:12px;color:#d9c8e6;margin:12px 0 6px}input,select{width:100%;background:#0d0813;color:white;border:1px solid #503164;border-radius:11px;padding:13px;font-size:15px;outline:none}input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #b72cff22}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:11px;padding:12px 14px;color:white;font-weight:800;background:linear-gradient(135deg,#bd35ff,#6920bb);width:100%;margin-top:12px;cursor:pointer}.btn.secondary{background:#2a1838;border:1px solid #68418a;color:#ead8ff}.btn.danger{background:#482039;border:1px solid #8e3b6a}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#100a17;border:1px solid #382347;border-radius:13px;padding:13px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:23px;display:block;margin-top:5px}.hidden{display:none!important}.item{padding:11px 0;border-bottom:1px solid #352341;display:flex;justify-content:space-between;gap:10px;align-items:center}.item:last-child{border:0}.item b{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.tag{font-size:10px;color:#e5c5ff;background:#35154b;border-radius:20px;padding:5px 8px;white-space:nowrap}.empty{color:#9d8aaa;text-align:center;padding:20px 8px;font-size:13px}.notice{font-size:11px;color:#c4b1d2;background:#21132c;border:1px solid #4a2d60;border-radius:10px;padding:10px;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#806d91;font-size:10px;padding:10px}
+@media(min-width:600px){header img{max-width:390px}main{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<header>
+<img src="assets/zomur-logo.png" alt="ZOMUR GLORY BOTS logo">
+<div class="sub">GUILD GLORY MANAGER • ENGLISH</div>
+</header>
+<main>
+<div class="status"><span>FREE ACCESS • LOCAL DEVICE DATA</span><span class="pill" id="serverBadge">Server: Global</span></div>
+<nav>
+<button class="active" data-tab="guild">GUILD</button>
+<button data-tab="glory">GLORY TRACKER</button>
+<button data-tab="teams">TEAM MANAGER</button>
+</nav>
+
+<section id="guild" class="tab">
+<div class="panel">
+<h2>Guild Setup</h2><p class="hint">Save your guild details on this device. This app does not connect to Free Fire servers.</p>
+<label for="guildName">Guild Name</label><input id="guildName" maxlength="28" placeholder="Enter guild name">
+<label for="guildUid">Guild UID</label><input id="guildUid" inputmode="numeric" maxlength="24" placeholder="Enter guild UID">
+<label for="server">Server</label><select id="server"><option>Global</option><option>India</option><option>Brazil</option><option>Bangladesh</option><option>Pakistan</option><option>Indonesia</option><option>Middle East</option><option>Other</option></select>
+<button class="btn" id="saveGuild">SAVE GUILD</button>
+<div class="notice" id="guildMessage">No guild saved yet.</div>
+</div>
+<div class="panel">
+<h2>Dashboard</h2>
+<div class="stats">
+<div class="stat"><small>Saved Guild</small><strong id="dashGuild">—</strong></div>
+<div class="stat"><small>Glory Entries</small><strong id="dashEntries">0</strong></div>
+<div class="stat"><small>Glory Added</small><strong id="dashGlory">0</strong></div>
+<div class="stat"><small>Saved Teams</small><strong id="dashTeams">0</strong></div>
+</div>
+</div>
+</section>
+
+<section id="glory" class="tab hidden">
+<div class="panel">
+<h2>Glory Tracker</h2><p class="hint">Record your guild's progress manually. Values are notes only and are not fetched from the game.</p>
+<label for="gloryDate">Date</label><input type="date" id="gloryDate">
+<div class="row"><div><label for="gloryValue">Glory gained</label><input type="number" id="gloryValue" min="0" max="999999" placeholder="e.g. 250"></div><div><label for="gloryNote">Note</label><input id="gloryNote" maxlength="32" placeholder="Session note"></div></div>
+<button class="btn" id="addGlory">ADD ENTRY</button>
+<div id="gloryList"></div>
+<button class="btn secondary" id="clearGlory">CLEAR TRACKER</button>
+</div>
+</section>
+
+<section id="teams" class="tab hidden">
+<div class="panel">
+<h2>Team Manager</h2><p class="hint">Create and organize practice teams. Team members are entered manually.</p>
+<label for="teamName">Team name</label><input id="teamName" maxlength="24" placeholder="e.g. ZOMUR Squad 1">
+<label for="players">Player names / UIDs</label><textarea id="players" rows="3" maxlength="240" placeholder="Enter one player per line"></textarea>
+<button class="btn" id="addTeam">SAVE TEAM</button>
+<div id="teamList"></div>
+</div>
+<div class="panel">
+<h2>Bot Simulator</h2><p class="hint">Offline demo only. Generates sample team assignments for planning; it does not control game accounts or play matches.</p>
+<div class="row"><div><label for="botCount">Demo players</label><select id="botCount"><option>4</option><option>8</option><option>12</option><option>16</option></select></div><div><label for="teamSize">Players per team</label><select id="teamSize"><option>4</option><option>2</option></select></div></div>
+<button class="btn" id="simulate">GENERATE DEMO TEAMS</button>
+<div id="simulation" class="notice hidden"></div>
+</div>
+</section>
+<footer>ZOMUR GLORY BOTS • Unofficial community utility • Not affiliated with Garena</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let guild=load('zgb_guild',null), glory=load('zgb_glory',[]), teams=load('zgb_teams',[]);
+function refresh(){
+$('dashGuild').textContent=guild?.name||'—';$('dashEntries').textContent=glory.length;
+$('dashGlory').textContent=glory.reduce((s,x)=>s+Number(x.value||0),0).toLocaleString();
+$('dashTeams').textContent=teams.length;$('serverBadge').textContent='Server: '+(guild?.server||'Global');
+$('guildMessage').textContent=guild?`Saved: ${guild.name} • UID ${guild.uid} • ${guild.server}`:'No guild saved yet.';
+$('guildName').value=guild?.name||'';$('guildUid').value=guild?.uid||'';$('server').value=guild?.server||'Global';
+renderGlory();renderTeams();
+}
+function renderGlory(){
+$('gloryList').innerHTML=glory.length?glory.slice().reverse().map((x,i)=>`<div class="item"><div><b>${esc(x.value)} Glory</b><small>${esc(x.date)} • ${esc(x.note||'No note')}</small></div><button class="tag" data-del-glory="${glory.length-1-i}">DELETE</button></div>`).join(''):'<div class="empty">No glory entries yet.</div>';
+}
+function renderTeams(){
+$('teamList').innerHTML=teams.length?teams.map((t,i)=>`<div class="item"><div><b>${esc(t.name)}</b><small>${t.players.length} player(s): ${t.players.map(esc).join(', ')}</small></div><button class="tag" data-del-team="${i}">DELETE</button></div>`).join(''):'<div class="empty">No teams saved yet.</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));}));
+$('saveGuild').onclick=()=>{let name=$('guildName').value.trim(),uid=$('guildUid').value.trim();if(!name||!uid){$('guildMessage').textContent='Please enter both guild name and UID.';return}guild={name,uid,server:$('server').value};save('zgb_guild',guild);refresh();};
+$('gloryDate').value=new Date().toISOString().slice(0,10);
+$('addGlory').onclick=()=>{let value=Number($('gloryValue').value);if(!Number.isFinite(value)||value<0||$('gloryValue').value===''){alert('Enter a valid glory value.');return}glory.push({date:$('gloryDate').value||'No date',value,note:$('gloryNote').value.trim()});save('zgb_glory',glory);$('gloryValue').value='';$('gloryNote').value='';refresh();};
+$('gloryList').onclick=e=>{let b=e.target.closest('[data-del-glory]');if(b){glory.splice(Number(b.dataset.delGlory),1);save('zgb_glory',glory);refresh();}};
+$('clearGlory').onclick=()=>{if(confirm('Clear all glory entries?')){glory=[];save('zgb_glory',glory);refresh();}};
+$('addTeam').onclick=()=>{let name=$('teamName').value.trim(),players=$('players').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!name||!players.length){alert('Enter a team name and at least one player.');return}teams.push({name,players});save('zgb_teams',teams);$('teamName').value='';$('players').value='';refresh();};
+$('teamList').onclick=e=>{let b=e.target.closest('[data-del-team]');if(b){teams.splice(Number(b.dataset.delTeam),1);save('zgb_teams',teams);refresh();}};
+$('simulate').onclick=()=>{let n=Number($('botCount').value),size=Number($('teamSize').value),names=Array.from({length:n},(_,i)=>'Demo Player '+(i+1));let out=[];for(let i=0;i<names.length;i+=size)out.push(names.slice(i,i+size));$('simulation').classList.remove('hidden');$('simulation').innerHTML='<b>Demo team assignments</b><br><br>'+out.map((t,i)=>`<b>Team ${i+1}:</b> ${t.map(esc).join(', ')}`).join('<br><br>')+'<br><br><small>Simulation only — no game actions performed.</small>';};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+refresh();
+</script>
+</body></html>

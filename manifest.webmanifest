@@ -1,0 +1,10 @@
+{
+  "name": "ZOMUR GLORY BOTS",
+  "short_name": "ZOMUR BOTS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08050d",
+  "theme_color": "#10051c",
+  "description": "Guild glory manager and offline team simulator",
+  "icons": [{"src":"assets/zomur-logo.png","sizes":"1024x1024","type":"image/png","purpose":"any"}]
+}
